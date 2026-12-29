@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>テンソル幾何学の基本定理とストリング図｜テンキカ 第1回</title>
+<meta name="description" content="テンソル幾何（Tensor Geometry）を日本語で学べる動画講義。ストリング図の読み方、自由端点の配置と関数H、対角線の分解を図と字幕で解説します。">
+<link rel="icon" href="icon.png"><link rel="canonical" href="https://passely.github.io/tenkika/">
+<style>
+*{box-sizing:border-box}body{margin:auto;color:#112332;background:#fcfdfa;font:17px/1.85 system-ui,sans-serif}main,header,footer{width:min(92%,960px);margin:auto}header,footer{display:flex;align-items:center;justify-content:space-between;padding:18px 0;font-size:14px}header b{font-size:22px;display:flex;align-items:center;gap:10px}header img{border-radius:10px}a{color:#006388;text-underline-offset:4px}section{margin:48px auto}article{max-width:760px;margin:auto}h1,h2{line-height:1.35;letter-spacing:-.03em;text-wrap:balance}h1{font-size:clamp(31px,5vw,54px);margin:18px 0}h2{font-size:26px}small,time{font-weight:700;font-variant-numeric:tabular-nums}.hero{background:#102432;color:white;border-radius:20px;display:grid;grid-template-columns:1.35fr 1fr;align-items:center;padding:clamp(22px,4vw,48px);gap:24px;margin:5px auto 24px}.hero small{color:#63dafa}.hero img{width:100%;display:block;border-radius:10px}.btn{display:inline-block;background:#ffd324;color:#101e28;font-weight:bold;padding:10px 18px;border-radius:8px;text-decoration:none}nav{display:flex;flex-wrap:wrap;gap:12px 26px;justify-content:center;font-size:15px}nav a{white-space:nowrap}figure{margin:24px 0;background:#e6f7fb;text-align:center;padding:22px;border-radius:16px}svg,input{width:min(100%,430px);display:block;margin:10px auto;accent-color:#006388}li{margin:12px 0}summary{cursor:pointer;font-weight:bold}details,footer{border-top:1px solid #bbced3;padding:14px 0}details p{display:flex;gap:16px;margin:8px 0}footer{flex-wrap:wrap} @media(max-width:720px){.hero{grid-template-columns:1fr}header{font-size:12px}nav{display:grid;grid-template-columns:auto auto;gap:6px;font-size:13px}h2{font-size:22px}}
+</style>
+<header><b><img src="icon.png" width="40" height="40" alt="">テンキカ</b><a href="https://www.youtube.com/@tenkika">毎週水曜 18時公開 ↗</a></header>
+<main><section class="hero"><div><small>第 01 回　 /　2026.12.23</small><h1>テンソル幾何学の<br>基本定理</h1><p>同じ行列を表す線でも、両端の距離を変えると何が変わるのでしょうか。ストリング図から始める、テンソル幾何の日本語講義です。</p><a class="btn" href="https://www.youtube.com/watch?v=dfC4bcANM1g">▶　YouTubeで見る　15:59</a></div><a href="https://www.youtube.com/watch?v=dfC4bcANM1g"><img src="https://i.ytimg.com/vi/dfC4bcANM1g/mqdefault.jpg" alt="テンソル幾何学の基本定理を再生"></a></section>
+<nav><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=0s">00:00 はじめに</a><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=17s">00:17 ストリング図</a><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=350s">05:50 基本定理</a><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=698s">11:38 挑戦問題</a></nav><article>
+<section><h2>線のつながりから、端点の配置へ</h2>
+<p>ストリング図では、行列を両端のある線で表します。行列 A の右端と B の左端をつなぐと、共通の添字について和をとる行列積 AB になります。外側に残る２つの端を自由端点と呼びます。</p>
+<p>テンソル幾何学（Tensor Geometry）では、テンソル T と自由端点の配置 x に対して、関数 H(T, x) を考えます。線を曲げても、T と x が同じなら H の値は変わりません。</p>
+<figure><figcaption>ランク２の行列 J</figcaption>
+<svg viewBox="0 0 360 84" aria-label="両端の距離を変えられる行列のストリング図"><path id="edge" d="M30 42H330" stroke="#102432" stroke-width="4"/><circle cx="180" cy="42" r="21" fill="white" stroke="#102432" stroke-width="3"/><text x="180" y="49" text-anchor="middle" font-size="21">J</text></svg>
+<label for="dist">自由端点の距離</label><input type="range" min="1" max="3" step=".1" value="3" id="dist"><b><output id="value">距離 3　｜　H = 3</output></b></figure>
+<script>
+const slider=document.querySelector('#dist');
+slider.oninput=()=>{const r=50*slider.value;document.querySelector('#edge').setAttribute('d','M'+(180-r)+' 42H'+(180+r));document.querySelector('#value').textContent='距離 '+slider.value+'　｜　H = '+slider.value};
+</script>
+<p>０でない行列では、H は自由端点間の距離に行列のランクの底２の対数を掛けた値です。J はランク２なので、距離がそのまま H の値になります。</p></section>
+<section><h2>基本定理をどう使うか</h2>
+<p>動画では次の性質をもつ H を使い、直接計算しにくい図式の値を評価します。</p>
+<ul><li><b>テンソル積の加法性</b>　別々の図式を並べたとき、全体の H は各図式の H の和になります。</li><li><b>切断の不等式</b>　図式の内部の頂点で切って得た図式の H は、元の H 以上です。どこで切るかによって上界が変わります。</li><li><b>和の不等式</b>　自由端点の配置が共通の m 項の和では、各項の H の最大値に、自由端点の凸包の半周長と log₂ m の積を加えた値が上界になります。</li></ul></section>
+<section><h2>挑戦問題　対角線の分解</h2><p>正方形の２本の対角線を表す図式を、横方向の行列の組 r 項と縦方向の行列の組 s 項の和で表します。行列のサイズが d 行 d 列のとき、十分大きい d に対して r ＋ s ≥ d<sup>1.414</sup> となることを示せますか。</p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=698s">11:38 から問題の図と条件を見る ↗</a></section>
+<section><h2>日本語の書き起こし</h2><details><summary>00:00 はじめに</summary><p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=0s"><time>00:00</time></a><span>今日はテンソル幾何学の基本定理について解説するわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=5s"><time>00:05</time></a><span>今日のラインナップよ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=6s"><time>00:06</time></a><span>テンソル幾何学の基本定理に入る前に、</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=9s"><time>00:09</time></a><span>その前提となる「ストリング図」という記法を解説するわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=13s"><time>00:13</time></a><span>そして、最後は挑戦問題よ。</span></p>
+</details><details><summary>00:17 ストリング図</summary><p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=17s"><time>00:17</time></a><span>ストリング図って、どう描くのだ？</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=19s"><time>00:19</time></a><span>まずは、この列ベクトルを図にしてみましょう。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=23s"><time>00:23</time></a><span>上から順に、０番、１番と数えるわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=27s"><time>00:27</time></a><span>０番だけが１の列ベクトルは、丸に０を書いて、左に線を１本引くの。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=33s"><time>00:33</time></a><span>線の上の２は何なのだ？</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=36s"><time>00:36</time></a><span>それはベクトルの次元よ。丸の中は基底の番号ね。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=40s"><time>00:40</time></a><span>１番だけが１のときは、丸に１を書くの。この２つが基底ベクトルよ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=46s"><time>00:46</time></a><span>次元は書くのが基本だけど、文脈で分かるときはよく省略するわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=51s"><time>00:51</time></a><span>省くのは線のそばの２だけで、丸の数字は残すんだね。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=56s"><time>00:56</time></a><span>列ベクトルの転置は、図を１８０度回して表すわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=61s"><time>01:01</time></a><span>丸の数字はそのままで、線が右に出るのだ！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=65s"><time>01:05</time></a><span>次は、上が２、下が−３の列ベクトルを描いてみましょう。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=71s"><time>01:11</time></a><span>０番の基底ベクトルを２倍して、そこから１番の３倍を引くの。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=76s"><time>01:16</time></a><span>一般に、上がａ、下がｂなら、０番をａ倍、１番をｂ倍して足すの。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=83s"><time>01:23</time></a><span>ずんだもん、行ベクトルの場合はどうなるかわかるかしら？</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=88s"><time>01:28</time></a><span>転置するときは、係数をそのままにして、２つの図をそれぞれ回せばいいのだ？</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=94s"><time>01:34</time></a><span>正解よ！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=96s"><time>01:36</time></a><span>今度は、２行２列の行列よ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=99s"><time>01:39</time></a><span>例として、このＪという行列を考えるわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=102s"><time>01:42</time></a><span>行と列があるから、線は２本使うの。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=105s"><time>01:45</time></a><span>線のつながりを変えなければ、こんなふうに曲げて描いてもいいの。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=110s"><time>01:50</time></a><span>どっちも同じ行列Ｊを表してるんだね。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=114s"><time>01:54</time></a><span>左に１番の行ベクトルをつなぐと、Ｊの下の行が取り出せるわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=119s"><time>01:59</time></a><span>さらに右に０番の列ベクトルをつなぐと、その行の左側の成分が取り出せるわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=125s"><time>02:05</time></a><span>左が１で右が０だから、Ｊの左下の−１なのだ！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=130s"><time>02:10</time></a><span>逆に、基底ベクトルからＪを組み立ててみましょう。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=134s"><time>02:14</time></a><span>どうやるの？</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=136s"><time>02:16</time></a><span>まずは右上からね。左に０、右に１を置いて、線を外に出すわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=142s"><time>02:22</time></a><span>この２本は、真ん中でつながっていないわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=145s"><time>02:25</time></a><span>この２つを掛けると、右上だけが１で、残りが全部０の行列になるの。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=151s"><time>02:31</time></a><span>左右の数字を入れ替えれば、今度は左下だけが１になるわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=156s"><time>02:36</time></a><span>１を置く場所を、左右の数字で選べるのだ！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=160s"><time>02:40</time></a><span>丸の数字の組み合わせは全部で４通り。Ｊの対応する成分を掛けて足すわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=166s"><time>02:46</time></a><span>Ｊの左上と右下は０だから、この２項は消えるわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=171s"><time>02:51</time></a><span>残るのは、右上の１と左下の−１。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=175s"><time>02:55</time></a><span>こっちから、こっちを引くと、Ｊができるのよ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=179s"><time>02:59</time></a><span>基底ベクトルの図だけで、Ｊを書けたのだ！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=183s"><time>03:03</time></a><span>ちなみに、箱のないまっすぐな線は、単位行列を表すわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=188s"><time>03:08</time></a><span>次元が２だから、１になるのは左右の番号が０どうしか、１どうしだね。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=194s"><time>03:14</time></a><span>だから、０どうしの図と１どうしの図を足せばいいのだ！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=199s"><time>03:19</time></a><span>Ｊと−Ｊをつながずに並べると、テンソル積になるわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=204s"><time>03:24</time></a><span>分配法則で展開すると、こうなるの。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=207s"><time>03:27</time></a><span>上から１つ、下から１つ。２通りずつで、４通りを計算するんだね！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=214s"><time>03:34</time></a><span>係数は、上と下で選んだ項の係数の積になってるんだね！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=220s"><time>03:40</time></a><span>次は３階のテンソルの図式よ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=223s"><time>03:43</time></a><span>３階のテンソルＴには、こんなふうに３本の線がついているわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=228s"><time>03:48</time></a><span>上の線に０をつなぐと、上が０の最初の２項だけが残るの。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=233s"><time>03:53</time></a><span>１をつなぐと、後ろの３項が残るってこと？</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=238s"><time>03:58</time></a><span>そうよ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=239s"><time>03:59</time></a><span>ついでに対角テンソルの記法も紹介するわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=242s"><time>04:02</time></a><span>３階なら、３本の線が集まるところに点を打つの。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=247s"><time>04:07</time></a><span>上の式を見て。３つの番号がそろった項だけを係数１で足すの。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=252s"><time>04:12</time></a><span>次元がｄなら、同じ番号が３つ並んだ項を、ｄ個足すんだね！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=258s"><time>04:18</time></a><span>そうよ！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=259s"><time>04:19</time></a><span>ここで問題よ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=261s"><time>04:21</time></a><span>対角線の図が、縦と横の図の和に等しいことを証明せよ！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=266s"><time>04:26</time></a><span>各線の次元は２でいいの？</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=269s"><time>04:29</time></a><span>ええ、全部２よ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=272s"><time>04:32</time></a><span>あっ、青い線はＪと−Ｊのテンソル積なのだ！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=277s"><time>04:37</time></a><span>さっき、こうやって４項に展開したよね。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=281s"><time>04:41</time></a><span>じゃあ、黄色と赤の線も、同じように展開してみるのだ！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=286s"><time>04:46</time></a><span>この黄色い線も、さっきの箱のない線と同じだよね？</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=291s"><time>04:51</time></a><span>そうよ。縦にしても、単位行列を表すわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=295s"><time>04:55</time></a><span>じゃあ、０どうしと１どうしの和だね！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=299s"><time>04:59</time></a><span>左右の線から１つずつ選んで展開すると、こうなるのだ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=305s"><time>05:05</time></a><span>ねえ、めたん。こっちの赤い線は、真ん中でつながってるの？</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=311s"><time>05:11</time></a><span>いいえ。ここは交差しているだけで、つながっていないわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=316s"><time>05:16</time></a><span>そっか！　こことここが同じ数字で、こっちの２つも同じ数字になるのだ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=322s"><time>05:22</time></a><span>２本の線で別々に０か１を選べるから、こっちも４通りなのだ！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=328s"><time>05:28</time></a><span>縦と横を足すと、真ん中の２項はそれぞれ打ち消し合うのだ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=334s"><time>05:34</time></a><span>残った４項を並べ替えれば、左辺と一致するのだ！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=339s"><time>05:39</time></a><span>正解よ！　次元が２なら、この２項で対角線を表せるの。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=344s"><time>05:44</time></a><span>ストリング図がなんとなくわかったのだ。</span></p>
+</details><details><summary>05:50 基本定理</summary><p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=349s"><time>05:49</time></a><span>ここからは、テンソル幾何学の話よ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=353s"><time>05:53</time></a><span>今までは、線がどうつながっているかに注目してきたわね。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=357s"><time>05:57</time></a><span>テンソル幾何学では、線を空間のどこに置くかも考えるの。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=361s"><time>06:01</time></a><span>ここがめちゃくちゃ新しいところよ！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=364s"><time>06:04</time></a><span>左上にこのマークがあるときは、線の配置まで考えるわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=369s"><time>06:09</time></a><span>さっきのＪの線を、もう一度曲げてみるわね。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=373s"><time>06:13</time></a><span>テンソル幾何学では、この２つを別の図式として扱うわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=377s"><time>06:17</time></a><span>でも、同じ行列Ｊを表してるし、線の両端の位置も同じなのだ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=384s"><time>06:24</time></a><span>そうね。この線の両端みたいに、ほかとつながっていない端点を、自由端点と呼ぶわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=391s"><time>06:31</time></a><span>テンソル幾何学の主役は、Ｈという謎の関数なの。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=395s"><time>06:35</time></a><span>テンソルＴと自由端点の配置ｘを引数にとるわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=399s"><time>06:39</time></a><span>じゃあ、線を曲げても、Ｈの値は同じなんだね！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=404s"><time>06:44</time></a><span>そうよ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=405s"><time>06:45</time></a><span>じゃあ、自由端点の位置を変えたら？</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=409s"><time>06:49</time></a><span>このＪの場合は、距離が１から３に伸びると、Ｈの値も変わるわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=415s"><time>06:55</time></a><span>この図には自由端点が３つあるから、ｘにはその３つの位置を並べるの。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=420s"><time>07:00</time></a><span>例えば、行列ＡとＢを別々に描くと、自由端点は全部で４つね。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=426s"><time>07:06</time></a><span>Ａの右端とＢの左端をつなぐと、この２つはもう自由端点じゃないわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=432s"><time>07:12</time></a><span>積ＡＢの自由端点は、外側の２つだけ。ｘに入るのも、この２つの位置だけよ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=439s"><time>07:19</time></a><span>引数はテンソルと自由端点の配置なんだね。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=444s"><time>07:24</time></a><span>Ｈは具体的にどう計算するの？</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=448s"><time>07:28</time></a><span>性質①よ。Ａを０でない行列、Ｒをそのテンソルランクとするわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=453s"><time>07:33</time></a><span>Ｈは２つの自由端点の距離Ｗₓに、Ｒの対数を掛けた値よ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=459s"><time>07:39</time></a><span>ここで、テンソルランクＲというのは、</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=462s"><time>07:42</time></a><span>Ａを２つのベクトルのテンソル積の和で表すときの、項数ｒの最小値よ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=468s"><time>07:48</time></a><span>行列Ａが２項で書けて、１項じゃ書けないときに、テンソルランク２になるんだね。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=475s"><time>07:55</time></a><span>ここでは、線の長さを１にするわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=478s"><time>07:58</time></a><span>テンソルランク１ならＨは０だね。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=481s"><time>08:01</time></a><span>３行３列の単位行列はテンソルランク３。だからＨは log₂ 3 なのだ！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=488s"><time>08:08</time></a><span>じゃあ、さっきのＪはテンソルランク２だから、</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=492s"><time>08:12</time></a><span>距離が１ならＨも１、距離が３ならＨも３なのだ！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=497s"><time>08:17</time></a><span>全部正解よ！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=499s"><time>08:19</time></a><span>３階の対角テンソルでは、自由端点を結ぶ三角形の周長の半分をＷₓとするわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=506s"><time>08:26</time></a><span>各線の次元をｄとすると、ＨはＷₓにｄの対数を掛けた値よ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=512s"><time>08:32</time></a><span>この図だとＷₓは６で、ｄは７。だからＨは６ log₂ ７だね！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=519s"><time>08:39</time></a><span>その通りよ！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=521s"><time>08:41</time></a><span>今度は、テンキカのアイコンの「テ」をストリング図にしてみましょう。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=525s"><time>08:45</time></a><span>上の横線は単位行列、下の３本は３階の対角テンソルよ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=531s"><time>08:51</time></a><span>上と下はつながってないよね。こういうとき、Ｈはどうなるの？</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=537s"><time>08:57</time></a><span>そこで性質②、テンソル積の加法性よ。連結成分ごとにＨを求めて足していいの。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=544s"><time>09:04</time></a><span>線の次元は全て３とするわ。ずんだもん、「テ」のＨを計算してみて。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=550s"><time>09:10</time></a><span>上は距離が６でテンソルランクが３。Ｈは６ log₂ ３だね。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=555s"><time>09:15</time></a><span>下は三角形の周長の半分が１２。Ｈは１２ log₂ ３だね。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=562s"><time>09:22</time></a><span>２つを足すと、「テ」全体のＨは１８ log₂ ３なのだ！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=568s"><time>09:28</time></a><span>正解よ！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=569s"><time>09:29</time></a><span>３つ目は、切断の不等式よ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=572s"><time>09:32</time></a><span>この頂点Ｐを取り除くと、Ｈは元の値以上になるの。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=577s"><time>09:37</time></a><span>じゃあ、ずんだもん。切ったあとのＨはいくつになる？</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=581s"><time>09:41</time></a><span>切ったあとはテンソル積だから、３本のＨを足して、３＋２＋４で９なのだ！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=588s"><time>09:48</time></a><span>ということは、Ｐに関わらず、元のＨは９以下ってこと？</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=594s"><time>09:54</time></a><span>その通りよ！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=595s"><time>09:55</time></a><span>４つ目は、和の不等式よ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=598s"><time>09:58</time></a><span>自由端点の配置をそろえて、ｍ個のテンソルを足すときに使うの。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=603s"><time>10:03</time></a><span>ここでもＷₓは、さっきと同じ凸包の周長の半分でいいの？</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=609s"><time>10:09</time></a><span>そうよ。どの項も自由端点の配置が同じだから、凸包も同じね。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=614s"><time>10:14</time></a><span>じゃあ、各項のＨのうち、いちばん大きいのを選んで、</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=620s"><time>10:20</time></a><span>そこにＷₓ log₂ m を足せば、和のＨの上界になるのだ！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=626s"><time>10:26</time></a><span>さっきの次元２の対角線の等式で、和の不等式を使ってみましょう。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=631s"><time>10:31</time></a><span>どの図も、４つの自由端点を縦３、横４の長方形の頂点に置くわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=638s"><time>10:38</time></a><span>和の不等式を当てはめると、こうなるわ。まず、左辺のＨはいくつ？</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=644s"><time>10:44</time></a><span>対角線は長さ５の線が２本。左辺は、５＋５に log₂ ２を掛けるのだ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=651s"><time>10:51</time></a><span>じゃあ、右辺の２つの項はどうかしら？</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=655s"><time>10:55</time></a><span>縦の２本は単位行列だから、３＋３に log₂ ２を掛けるのだ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=661s"><time>11:01</time></a><span>横のＪと−Ｊもランク２だから、４＋４に log₂ ２を掛けるのだ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=667s"><time>11:07</time></a><span>長方形の周長は１４だから、その半分のＷₓは７。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=673s"><time>11:13</time></a><span>足し合わせる図は２つだから、ｍは２。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=676s"><time>11:16</time></a><span>左辺と右辺を計算すると、１０と１５なのだ！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=681s"><time>11:21</time></a><span>確かに不等式は成り立ってるのだ！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=684s"><time>11:24</time></a><span>少しだけ補足しておくわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=686s"><time>11:26</time></a><span>実は、もっと強いこの等式が成り立つわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=690s"><time>11:30</time></a><span>これと切断の不等式を組み合わせると、さっきの和の不等式が導けるわ。</span></p>
+</details><details><summary>11:38 挑戦問題</summary><p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=698s"><time>11:38</time></a><span>本日の最終問題よ！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=700s"><time>11:40</time></a><span>この等式を満たすｄ行ｄ列の行列をどのように選んでも、</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=705s"><time>11:45</time></a><span>ｄが十分大きいとき、r＋sがｄの1.414乗以上になることを示して。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=712s"><time>11:52</time></a><span>こっちがr項でこっちがs項だから、r＋sは右辺の項の数の合計だね。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=720s"><time>12:00</time></a><span>そうよ。どんな分解の仕方でも、少なくともこれだけの項が必要なの。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=725s"><time>12:05</time></a><span>あれ？　問題文にはＨも、自由端点の配置も出てこなかったのだ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=731s"><time>12:11</time></a><span>めたん、これはテンソル幾何学と関係あるのだ？</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=736s"><time>12:16</time></a><span>Ｈを経由すると、この不等式が出るの。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=740s"><time>12:20</time></a><span>自分で解いてみたい人は、ここで動画を止めてみてね。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=748s"><time>12:28</time></a><span>では、解答よ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=750s"><time>12:30</time></a><span>この２つの式が成り立つように、３階のテンソルＡとＢを置くわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=755s"><time>12:35</time></a><span>すると、横の項の和はこう書き直せるわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=759s"><time>12:39</time></a><span>同じ番号どうしで足すと、真ん中の１本の線になるの。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=763s"><time>12:43</time></a><span>AとBが繋がったのだ！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=765s"><time>12:45</time></a><span>じゃあ、縦のほうはぼくがやるのだ！左はＣ、右はＤにまとめるのだ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=772s"><time>12:52</time></a><span>同じｊどうしで足せば、ＣとＤが次元ｓの線でつながるね。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=778s"><time>12:58</time></a><span>これで右辺は、この２つの図の和だね！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=781s"><time>13:01</time></a><span>その通りよ！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=783s"><time>13:03</time></a><span>自由端点を１辺が１の正方形の角に置き、和の不等式を使うわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=788s"><time>13:08</time></a><span>正方形の周長は４だから、Ｗₓは２。項数も２ね。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=793s"><time>13:13</time></a><span>じゃあ、大きい方のＨに２を足せばいいのだ！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=798s"><time>13:18</time></a><span>長さ√2の対角線が２本。左辺のＨは2√2 log₂ dだね。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=804s"><time>13:24</time></a><span>次は切断の不等式を使うわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=807s"><time>13:27</time></a><span>ＡとＢを動かしても、自由端点の配置は変わらないわね。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=812s"><time>13:32</time></a><span>ということは、Ｈの値も変わらないのだ！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=816s"><time>13:36</time></a><span>そうよ。でも、切断したあとのＨは、ＡとＢの位置によって変わるの。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=822s"><time>13:42</time></a><span>じゃあ、なるべく小さくなるように配置すればいいんだね！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=827s"><time>13:47</time></a><span>正方形の中心を通る縦の直線上に、ＡとＢを中心から等距離に置くわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=833s"><time>13:53</time></a><span>赤い線の長さを f(h) とおくわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=836s"><time>13:56</time></a><span>左上の１本を見て。横は1/2。縦は (1−h)/2 よ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=843s"><time>14:03</time></a><span>だから、f(h)はこう求まるわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=846s"><time>14:06</time></a><span>三平方の定理なのだ！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=848s"><time>14:08</time></a><span>２点で切ると、外の４本の次元はｄ、真ん中はｒだから、こう抑えられるわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=855s"><time>14:15</time></a><span>外の４本で 4f(h) log₂ d。真ん中は h log₂ r だね。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=863s"><time>14:23</time></a><span>縦も同じで、ｒがｓに変わるだけだね。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=867s"><time>14:27</time></a><span>そうよ。max(r, s) はｒ＋ｓ以下だから、こう書けるわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=873s"><time>14:33</time></a><span>あっ、問題のｒ＋ｓが出てきたのだ！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=877s"><time>14:37</time></a><span>さっきの 2√2 は、4f(0) ね。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=880s"><time>14:40</time></a><span>うまく変形するとこうなるわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=883s"><time>14:43</time></a><span>この右辺が1.414を超えれば、目標達成だね！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=888s"><time>14:48</time></a><span>この式で微分の定義を使うには、ｈを０に近づけたいわね。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=893s"><time>14:53</time></a><span>でも、後ろの分数も０に近づけるには、分母を大きくしないといけないのだ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=900s"><time>15:00</time></a><span>そこで、ｈをlog₂ d の平方根の逆数にするわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=905s"><time>15:05</time></a><span>すると、引く分は２ｈなのだ！ｄを大きくすると、ｈは０に近づくね。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=912s"><time>15:12</time></a><span>微分の定義から、右辺全体は−4f′(0)、つまり√2に近づくわ。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=919s"><time>15:19</time></a><span>√2は1.414より大きいから、十分大きなｄで右辺も1.414を超えるね！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=928s"><time>15:28</time></a><span>これで、項の数はｄの1.414乗以上。証明できたわね。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=933s"><time>15:33</time></a><span>お疲れ様、ずんだもん！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=936s"><time>15:36</time></a><span>線の長さから、必要な項の数がわかるなんて、びっくりなのだ！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=941s"><time>15:41</time></a><span>面白かったら、チャンネル登録と高評価をお願いね！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=945s"><time>15:45</time></a><span>ハイプでも応援してくれるとうれしいのだ！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=949s"><time>15:49</time></a><span>みんなはどんな配置を考えた？コメントで教えてね。</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=954s"><time>15:54</time></a><span>今日はここまで。また会いましょう！</span></p>
+<p><a href="https://www.youtube.com/watch?v=dfC4bcANM1g&amp;t=956s"><time>15:56</time></a><span>またねー！</span></p>
+</details></section></article></main>
+<footer><b>テンキカ</b><span>VOICEVOX：ずんだもん・四国めたん　立ち絵：坂本アヒル</span></footer></html>
